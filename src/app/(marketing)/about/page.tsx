@@ -1,22 +1,20 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { getPostsWithAuthors } from "@/lib/api";
+import PostGrid from "@/components/PostGrid";
 
-export const metadata: Metadata = {
-  title: "O nas",
-  description: "Kim jesteśmy i o czym piszemy na Blogowniku.",
-  openGraph: {
-    title: "O nas",
-    description: "Kim jesteśmy i o czym piszemy na Blogowniku.",
-  },
-};
+export default async function HomePage() {
+  const posts = await getPostsWithAuthors();
+  const latest = [...posts].sort((a, b) => b.id - a.id).slice(0, 3);
 
-export default function AboutPage() {
   return (
     <>
-      <h1>O nas</h1>
-      <p>
-        Blogownik to blog o frontendzie — React, Next.js i TypeScript. Piszemy krótko i
-        praktycznie, żeby łatwiej ogarnąć nowoczesne narzędzia w projektach.
-      </p>
+      <div className="hero">
+        <h1 className="pageTitle">Blogownik</h1>
+        <Link href="/posts" className="btn btn-primary">
+          Wpisy
+        </Link>
+      </div>
+      <PostGrid posts={latest} />
     </>
   );
 }

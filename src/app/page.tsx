@@ -1,8 +1,11 @@
 import Link from "next/link";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsWithAuthors } from "@/lib/api";
 import PostGrid from "@/components/PostGrid";
 
 export default async function HomePage() {
+  const posts = await getPostsWithAuthors();
+  const latest = [...posts].sort((a, b) => b.id - a.id).slice(0, 3);
+
   return (
     <>
       <div className="hero">
@@ -11,7 +14,7 @@ export default async function HomePage() {
           Wpisy
         </Link>
       </div>
-      <PostGrid posts={(await getAllPosts()).slice(0, 3)} />
+      <PostGrid posts={latest} />
     </>
   );
 }

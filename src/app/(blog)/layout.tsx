@@ -1,19 +1,23 @@
 import Link from "next/link";
-import { getAllTags } from "@/lib/posts";
+import { getUsers } from "@/lib/api";
 import styles from "./layout.module.css";
 
-export default async function BlogLayout({ children }: { children: React.ReactNode }) {
-  const tags = await getAllTags();
+export default async function BlogLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const users = await getUsers();
 
   return (
     <div className={styles.grid}>
       <div className={styles.main}>{children}</div>
       <aside className={styles.aside}>
-        <h2 className={styles.asideTitle}>Tagi</h2>
+        <h2 className={styles.asideTitle}>Autorzy</h2>
         <ul className={styles.tagList}>
-          {tags.map((tag) => (
-            <li key={tag}>
-              <Link href={`/tags/${encodeURIComponent(tag)}`}>{tag}</Link>
+          {users.map((user) => (
+            <li key={user.id}>
+              <Link href={`/posts?author=${user.id}`}>{user.name}</Link>
             </li>
           ))}
         </ul>
